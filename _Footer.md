@@ -1,1 +1,0 @@
-NestJS + Auth0 Open ID Connect SDK
