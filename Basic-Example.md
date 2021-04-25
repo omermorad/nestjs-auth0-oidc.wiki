@@ -10,7 +10,7 @@ It's also important to notice that once you are applying the middleware, all the
 Let's start by looking at the `AppModule`; As you can see you need to import `Auth0OpenidConnectModule` from `nestjs-auth0-oidc` package, and call the register method. Thus, you can pass the relevant options to the SDK.
 The `register` method receives the same interface as the `express-openid-connect` package receives which is the `ConfigParams` interface (`express-openid-connect` includes some types in, see `index.d.ts` file).
 
-`app.module.ts`:
+**`app.module.ts`:**
 
 ```typescript
 import { Module } from '@nestjs/common';
@@ -31,7 +31,9 @@ class AppModule {}
 
 ---
 
-`app.controller.ts`:
+The controller part in the particular example is pretty simple, the only thing we are trying to show here is that you can use the `@InjectOidcCtx()` decorator that actually injects the `req.oidc` object. As you can see we are using the `RequestContext` interface that is imported from the `express-openid-connect` package. Then, we can simply use the `user` property from that `req.oidc` object.
+
+**`app.controller.ts`:**
 
 ```typescript
 import { Controller, Get } from '@nestjs/common';
@@ -49,7 +51,11 @@ class AppController {
 }
 ```
 
+___
 
+The last part of the example is the `main.ts` file which includes a function that bootstraps the application. As you can see in the following file, we are using the `setupOidcAuth` function here; This function wraps the application with the `auth()` middleware from the original SDK as well as injecting the options we have supplied in the `register method when we initialized the module.
+
+**`main.ts`:**
 
 ```typescript
 import { NestFactory } from '@nestjs/core';
@@ -65,4 +71,15 @@ async function bootstrap() {
 }
 
 bootstrap();
+```
+
+## What did we get in this example?
+
+* Every route of the application will require authentication.
+* If a user tries to access a resource without being authenticated, the application will redirect the user to login. After completion, the user is redirected back to the resource.
+* The middleware will create `/login` and `/logout` `GET` routes.
+
+You can easily run this example by hitting
+```bash
+$ npm run example -- basic
 ```
